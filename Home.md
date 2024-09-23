@@ -2,7 +2,7 @@ Welcome to the Expression_Quant wiki!
 
 Expression_Quant is a snakemake workflow to automatically quantify gene expression with Salmon using local and/or SRA samples.
 
-## Setup and installation
+# Setup and installation
 To install the workflow simply pull it from githib.
 ```bash
 git clone git@github.com:TimothyStephens/Expression_Quant.git
@@ -15,7 +15,7 @@ conda activate Expression_Quant
 ```
 
 
-## Workflow config
+# Workflow config
 To run the workflow you will need to have two config/metadata files prepared.
 
 The first config/metadata file is the `config/config.yaml` file.
@@ -43,11 +43,10 @@ NOTE:
  - (**TO ADD, MAYBE**) Colors will be automatically assigned to each category in the additional metadata included in the `samples.tsv` file provided by the user. Once the workflow has finished the user can change the colors used by altering the hex values in `results/{project_name}/final/colors.tsv`, removing the `results/{project_name}/*.done` file, and rerunning the original workflow command.
 
 
-## Running the workflow
+# Running the workflow
 This workflow only has a single part ("salmon_quant"), although it has been designed in such a way that additional parts can be added in the future.
 The `Expression_Quant.py` script handels the high level running and organization of the workflow.
 
-### salmon_quant (default - only option)
 Use Salmon to quantify gene expression in each sample. Will download (if needed) and trim reads before mapping.
 ```bash
 conda activate Expression_Quant
@@ -57,21 +56,7 @@ Once the workflow has finished it should have generated a report for all the maj
 
 
 
-## Run tests
-Run test analyses using the following commands.
-```bash
-conda activate Expression_Quant
-
-# Cross-mapping
-./Expression_Quant.py --configfile tests/config/config.example_small.yaml
-
-# Cleanup
-rm -fr .cache .keras .parallel .snakemake resources results
-```
-
-
-
-## Notes
+# Notes
 If you want to stop the scheduling of new jobs and wait for all running jobs to be finished, you can send a TERM signal, e.g., via
 ```bash
 killall -TERM snakemake
@@ -79,31 +64,17 @@ killall -TERM snakemake
 
 
 
-## Results
+# Results
 Results files produced by this workflow will be in `results/project_name/`, where `project_name` is whatever you specified in the config file.
 
-### `report.zip`
+## `report.zip`
 A HTML report that summarizes all plots and run stats for the given workflow.
 
-### `mapping/salmon.numreads.tsv`
+## `mapping/salmon.numreads.tsv`
 Merged read counts results.
 
-### `mapping/salmon.tpm.tsv`
+## `mapping/salmon.tpm.tsv`
 Merged TPM results.
 
 
-# Credits
-This workflow is based on (and borrows code from) my [Genomtype_Samples](https://github.com/TimothyStephens/Genotype_Samples) snakemake workflow.
-Which, in turn is based on the [deepvariant workflow](https://github.com/nikostr/dna-seq-deepvariant-glnexus-variant-calling) and [Metagenome-Atlas](https://github.com/metagenome-atlas/atlas) workflows.
-
-Conda packages used by this workflow:
-`for F in workflow/envs/*.yaml; do awk '{ if($1=="dependencies:"){F=1}else{if(F==1){print}} }' $F; done | sort | uniq`
-  - fastp=0.23.2
-  - fastqc=0.12.1
-  - multiqc=1.14
-  - pigz=2.6
-  - python=3.11.0
-  - salmon=1.10.2
-  - samtools=1.16.1
-  - sra-tools=3.0.5
 
