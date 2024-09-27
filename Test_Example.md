@@ -28,6 +28,7 @@ These run files are for analysis of samples from Timothy G Stephens, Emma L Stra
 cd config/
 wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/samples.tsv
 wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/config.yaml
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/Pocillopora_acuta_KBHIv2.salmon_ref.fa.gz
 cd ../
 ```
 
@@ -72,7 +73,7 @@ flowchart TD
     C1 -- output --> D1[salmon.numreads.DGE_results.tsv]
     C1 -- output --> E1[salmon.numreads.DGE_samples.tsv]
     E1 -- input  --> G1{1b-GO_Term_Enrichment.Rmd}
-    F1 -- input  --> G1
+    F1[GOs_KOs.tsv.gz] -- input  --> G1
     G1 -- output --> H1[salmon.numreads.DGE_results.GOsig.tsv]
     G1 -- output --> I1[salmon.numreads.DGE_results.KEGGsig.tsv]
     H1 -- input  --> J1{1c-GO_Semantic_Similarity.Rmd}
@@ -80,7 +81,7 @@ flowchart TD
 
 You can see examples of each rendered markdown file from:
 ```bash
-wget https://html-preview.github.io/?https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1a-DGE.html
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1a-DGE.html
 wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1b-GO_Term_Enrichment.html
 wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1c-GO_Semantic_Similarity.html
 ```
@@ -102,7 +103,7 @@ flowchart TD
     C1 -- output --> D1[salmon.numreads.WGCNA_results.tsv]
     C1 -- output --> E1[salmon.numreads.WGCNA_samples.tsv]
     E1 -- input  --> G1{2b-GO_Term_Enrichment.Rmd}
-    F1 -- input  --> G1
+    F1[GOs_KOs.tsv.gz] -- input  --> G1
     G1 -- output --> H1[salmon.numreads.WGCNA_results.GOsig.tsv]
     G1 -- output --> I1[salmon.numreads.WGCNA_results.KEGGsig.tsv]
     H1 -- input  --> J1{2c-GO_Semantic_Similarity.Rmd}
