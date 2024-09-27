@@ -79,12 +79,11 @@ flowchart TD
 ```
 
 You can see examples of each rendered markdown file from:
-
-[1a-DGE.Rmd](https://html-preview.github.io/?https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1a-DGE.html)
-
-[1b-GO_Term_Enrichment.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1b-GO_Term_Enrichment.html)
-
-[1c-GO_Semantic_Similarity.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1c-GO_Semantic_Similarity.html)
+```bash
+wget https://html-preview.github.io/?https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1a-DGE.html
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1b-GO_Term_Enrichment.html
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1c-GO_Semantic_Similarity.html
+```
 
 
 
@@ -110,13 +109,11 @@ flowchart TD
 ```
 
 You can see examples of each rendered markdown file from:
-
-[2a-WGCNA.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2a-WGCNA.html)
-
-[2b-GO_Term_Enrichment.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2b-GO_Term_Enrichment.html)
-
-[2c-GO_Semantic_Similarity.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2c-GO_Semantic_Similarity.html)
-
+```bash
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2a-WGCNA.html
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2b-GO_Term_Enrichment.html
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2c-GO_Semantic_Similarity.html
+```
 
 
 
