@@ -26,8 +26,8 @@ Now that the workflow has been installed we can download the test config and sam
 These run files are for analysis of samples from Timothy G Stephens, Emma L Strand, Hollie M Putnam, Debashish Bhattacharya, Ploidy Variation and Its Implications for Reproduction and Population Dynamics in Two Sympatric Hawaiian Coral Species, Genome Biology and Evolution, Volume 15, Issue 8, August 2023, evad149, https://doi.org/10.1093/gbe/evad149
 ```bash
 cd config/
-wget 
-wget 
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/samples.tsv
+wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/config.yaml
 cd ../
 ```
 
@@ -43,31 +43,6 @@ Users can either chose to analyze the `salmon.numreads.tsv` or `salmon.tpm.tsv` 
 
 
 ## 2. Expression analysis
-
-Overview of analysis scripts and the files parsed between them.
-```mermaid
-flowchart TD
-    A1[samples.tsv]         -- input --> C1{1a-DGE.Rmd}
-    B1[salmon.numreads.tsv] -- input --> C1
-    C1 -- output --> D1[salmon.numreads.DGE_results.tsv]
-    C1 -- output --> E1[salmon.numreads.DGE_samples.tsv]
-    E1 -- input  --> G1{1b-GO_Term_Enrichment.Rmd}
-    F1 -- input  --> G1
-    G1 -- output --> H1[salmon.numreads.DGE_results.GOsig.tsv]
-    G1 -- output --> I1[salmon.numreads.DGE_results.KEGGsig.tsv]
-    H1 -- input  --> J1{1c-GO_Semantic_Similarity.Rmd}
-
-    A2[samples.tsv]         -- input --> C2{2a-WGCNA.Rmd}
-    B2[salmon.numreads.tsv] -- input --> C2
-    C2 -- output --> D2[salmon.numreads.WGCNA_results.tsv]
-    C2 -- output --> E2[salmon.numreads.WGCNA_samples.tsv]
-    E2 -- input  --> G2{2b-GO_Term_Enrichment.Rmd}
-    F2 -- input  --> G2
-    G2 -- output --> H2[salmon.numreads.WGCNA_results.GOsig.tsv]
-    G2 -- output --> I2[salmon.numreads.WGCNA_results.KEGGsig.tsv]
-    H2 -- input  --> J2{2c-GO_Semantic_Similarity.Rmd}
-
-```
 
 If you are starting at this stage, download the test files.
 ```bash
@@ -89,9 +64,26 @@ Run Differential Gene Expression analysis using the Rmarkdown scripts provided i
 Each script contains quite a bit of detail concerting the purpose of each command, so hopefully the are self explanitory.
 Simply open them in order (1a, 1b, then 1c) using Rstudio to perform the analysis, adjusting the parts labeled in <span style="color:red">RED</span> when required.
 
+Overview of analysis scripts and the files parsed between them.
+```mermaid
+flowchart TD
+    A1[samples.tsv]         -- input --> C1{1a-DGE.Rmd}
+    B1[salmon.numreads.tsv] -- input --> C1
+    C1 -- output --> D1[salmon.numreads.DGE_results.tsv]
+    C1 -- output --> E1[salmon.numreads.DGE_samples.tsv]
+    E1 -- input  --> G1{1b-GO_Term_Enrichment.Rmd}
+    F1 -- input  --> G1
+    G1 -- output --> H1[salmon.numreads.DGE_results.GOsig.tsv]
+    G1 -- output --> I1[salmon.numreads.DGE_results.KEGGsig.tsv]
+    H1 -- input  --> J1{1c-GO_Semantic_Similarity.Rmd}
+```
+
 You can see examples of each rendered markdown file from:
-[1a-DGE.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1a-DGE.html)
+
+[1a-DGE.Rmd](https://html-preview.github.io/?https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1a-DGE.html)
+
 [1b-GO_Term_Enrichment.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1b-GO_Term_Enrichment.html)
+
 [1c-GO_Semantic_Similarity.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1c-GO_Semantic_Similarity.html)
 
 
@@ -103,9 +95,26 @@ The DGE and WGCNA analysis scripts can be run in parallel, or run one without th
 Each script contains quite a bit of detail concerting the purpose of each command, so hopefully the are self explanitory.
 Simply open them in order (2a, 2b, then 2c) using Rstudio to perform the analysis, adjusting the parts labeled in <span style="color:red">RED</span> when required.
 
+Overview of analysis scripts and the files parsed between them.
+```mermaid
+flowchart TD
+    A1[samples.tsv]         -- input --> C1{2a-WGCNA.Rmd}
+    B1[salmon.numreads.tsv] -- input --> C1
+    C1 -- output --> D1[salmon.numreads.WGCNA_results.tsv]
+    C1 -- output --> E1[salmon.numreads.WGCNA_samples.tsv]
+    E1 -- input  --> G1{2b-GO_Term_Enrichment.Rmd}
+    F1 -- input  --> G1
+    G1 -- output --> H1[salmon.numreads.WGCNA_results.GOsig.tsv]
+    G1 -- output --> I1[salmon.numreads.WGCNA_results.KEGGsig.tsv]
+    H1 -- input  --> J1{2c-GO_Semantic_Similarity.Rmd}
+```
+
 You can see examples of each rendered markdown file from:
+
 [2a-WGCNA.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2a-WGCNA.html)
+
 [2b-GO_Term_Enrichment.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2b-GO_Term_Enrichment.html)
+
 [2c-GO_Semantic_Similarity.Rmd](https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2c-GO_Semantic_Similarity.html)
 
 
