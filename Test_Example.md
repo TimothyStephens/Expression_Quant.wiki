@@ -1,6 +1,6 @@
 # Run test examples
 
-A full breakdown of how to run the workflow using full example datasets.
+A full breakdown of how to run the workflow using full example dataset provided in `tests/`.
 
 
 
@@ -22,19 +22,12 @@ conda activate Expression_Quant
 
 ## 1. Expression_Quant.py Snakemake Workflow
 
-Now that the workflow has been installed we can download the test config and sample files.
+Now that the workflow has been installed we can run the test config and sample files.
 These run files are for analysis of samples from Timothy G Stephens, Emma L Strand, Hollie M Putnam, Debashish Bhattacharya, Ploidy Variation and Its Implications for Reproduction and Population Dynamics in Two Sympatric Hawaiian Coral Species, Genome Biology and Evolution, Volume 15, Issue 8, August 2023, evad149, https://doi.org/10.1093/gbe/evad149
-```bash
-cd config/
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/samples.tsv
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/config.yaml
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/Pocillopora_acuta_KBHIv2.salmon_ref.fa.gz
-cd ../
-```
 
 Run expression quantification analyses workflow. This command will download, trim, quantify, and combine all the RNA-seq samples listed in the `samples.tsv` file that we just downloaded.
 ```bash
-./Expression_Quant.py --configfile config/config.yaml
+./Expression_Quant.py --module salmon_quant --configfile tests/config/config.yaml
 ```
 
 Once the workflow has finished running it will produce a report file (`results/Pocillopora_acuta_KBHIv2/report.zip`) that can be unzipped and viewed in a browser to check the performance of each sample through the workflow.
@@ -45,17 +38,8 @@ Users can either chose to analyze the `salmon.numreads.tsv` or `salmon.tpm.tsv` 
 
 ## 2. Expression analysis
 
-If you are starting at this stage, download the test files.
-```bash
-cd scripts/
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/Pocillopora_acuta_KBHIv2.pep.GOs.tsv.gz
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/samples.tsv
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/tests/salmon.numreads.tsv
-```
+If you are starting at this stage, use the `Pocillopora_acuta_KBHIv2.pep.GOs.tsv.gz`, `samples.tsv`, and `salmon.numreads.tsv` files provided in `tests/data/`
 The `samples.tsv` and `salmon.numreads.tsv` files can be substituted for those produced/used by the previous step if desired.
-```bash
-cp ../results/Pocillopora_acuta_KBHIv2/mapping/salmon.numreads.tsv ../config/samples.tsv .
-```
 
 
 
@@ -79,12 +63,7 @@ flowchart TD
     H1 -- input  --> J1{1c-GO_Semantic_Similarity.Rmd}
 ```
 
-You can see examples of each rendered markdown file from:
-```bash
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1a-DGE.html
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1b-GO_Term_Enrichment.html
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/1c-GO_Semantic_Similarity.html
-```
+You can see examples of each rendered markdown file in `tests/example_htmls/`.
 
 
 
@@ -109,12 +88,7 @@ flowchart TD
     H1 -- input  --> J1{2c-GO_Semantic_Similarity.Rmd}
 ```
 
-You can see examples of each rendered markdown file from:
-```bash
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2a-WGCNA.html
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2b-GO_Term_Enrichment.html
-wget https://github.com/TimothyStephens/Expression_Quant/wiki/examples/2c-GO_Semantic_Similarity.html
-```
+You can see examples of each rendered markdown file in `tests/example_htmls/`.
 
 
 
